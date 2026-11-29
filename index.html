@@ -4,41 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>apple-PC · 导航</title>
+<meta name="description" content="apple-PC 自建网站的快捷导航：macl、psweb、multi-timer、csps、DrapOG、ouom 等，打开即用。">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
+  :root{
+    --bg:#f5f5f7; --fg:#1d1d1f; --muted:#6e6e73; --faint:#8e8e93;
+    --card:#ffffff; --line:#e0e0e5; --chip:#f0f0f3;
+    --accent:#0071e3; --shadow:0 2px 8px rgba(0,0,0,.06);
+    --code-bg:#e8f0fe; --code-fg:#1a73e8;
+    --sup-line:#ffe2c4; --sup-shadow:0 2px 12px rgba(255,122,0,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d0d10; --fg:#f2f2f4; --muted:#a1a1a6; --faint:#7f7f86;
+      --card:#17171b; --line:#2b2b31; --chip:#232329;
+      --accent:#4d9fff; --shadow:0 2px 10px rgba(0,0,0,.55);
+      --code-bg:rgba(77,159,255,.16); --code-fg:#8cc2ff;
+      --sup-line:rgba(255,150,60,.28); --sup-shadow:0 2px 14px rgba(255,122,0,.10);
+    }
+  }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;padding:40px 20px;line-height:1.5;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);padding:40px 20px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:960px;margin:0 auto;}
   header{text-align:center;margin-bottom:36px;}
-  header h1{font-size:30px;font-weight:700;}
-  header p{color:#6e6e73;margin-top:8px;font-size:15px;}
+  header h1{font-size:30px;font-weight:700;letter-spacing:-.4px;}
+  header p{color:var(--muted);margin-top:8px;font-size:15px;}
   .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
-  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e0e0e5;border-radius:10px;padding:18px;transition:border-color .15s,box-shadow .15s;}
-  a.card:hover{border-color:#0071e3;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-  .ico{margin-bottom:8px;color:#1d1d1f;}
-  .ico svg{width:40px;height:40px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-  .ico img{width:40px;height:40px;display:block;}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .18s,box-shadow .18s,transform .18s;}
+  a.card:focus-visible,.more-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px;}
+  .ico{margin-bottom:8px;color:var(--fg);}
+  /* 浅色纸面 + 深色描边：这类图标自带底色，两种主题下保持同一张“图片”的外观 */
+  .ico svg{width:40px;height:40px;display:block;fill:none;stroke:#1d1d1f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  /* 纯线条图标（无底色）：跟随主题取色 */
+  .ico.line svg{stroke:currentColor;}
+  .ico img{width:40px;height:40px;display:block;border-radius:9px;}
+  @media (prefers-color-scheme:dark){.ico svg{opacity:.94;}}
   .name{font-size:16px;font-weight:600;}
-  .desc{color:#6e6e73;font-size:13px;margin-top:4px;}
-  .tag{display:inline-block;margin-top:10px;font-size:11px;padding:2px 8px;border-radius:6px;background:#f0f0f3;color:#6e6e73;}
-  .tag.code{background:#e8f0fe;color:#1a73e8;}
+  .desc{color:var(--muted);font-size:13px;margin-top:4px;}
+  .tag{display:inline-block;margin-top:10px;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--muted);}
+  .tag.code{background:var(--code-bg);color:var(--code-fg);}
   .more{margin-top:28px;}
-  .more-toggle{display:flex;align-items:center;width:100%;cursor:pointer;font-size:16px;font-weight:600;color:#1d1d1f;background:transparent;border:none;border-top:1px solid #e0e0e5;padding:14px 0;user-select:none;}
-  .more-toggle .chev{margin-left:auto;color:#6e6e73;font-size:13px;transition:transform .3s ease;}
+  .more-toggle{display:flex;align-items:center;width:100%;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);background:transparent;border:none;border-top:1px solid var(--line);padding:14px 0;user-select:none;font-family:inherit;}
+  .more-toggle .chev{margin-left:auto;display:flex;color:var(--muted);transition:transform .3s ease;}
   .more.open .more-toggle .chev{transform:rotate(180deg);}
   .more-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
   .more.open .more-wrap{grid-template-rows:1fr;}
   .more-wrap>.grid{overflow:hidden;min-height:0;}
-  footer{text-align:center;color:#8e8e93;font-size:13px;margin-top:24px;}
-  footer a{color:#0071e3;text-decoration:none;}
-  .support-box{display:flex;align-items:center;gap:16px;margin-top:40px;padding:20px 22px;background:#fff;border:1px solid #ffe2c4;border-radius:14px;box-shadow:0 2px 12px rgba(255,122,0,.06);flex-wrap:wrap;}
+  footer{text-align:center;color:var(--faint);font-size:13px;margin-top:24px;}
+  footer a{color:var(--accent);text-decoration:none;}
+  .support-box{display:flex;align-items:center;gap:16px;margin-top:40px;padding:20px 22px;background:var(--card);border:1px solid var(--sup-line);border-radius:14px;box-shadow:var(--sup-shadow);flex-wrap:wrap;}
   .support-icon{width:44px;height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#ffa64d,#ff6a00);color:#fff;}
   .support-copy{flex:1 1 220px;min-width:0;}
-  .support-title{font-size:15px;font-weight:600;color:#1d1d1f;}
-  .support-desc{font-size:13px;color:#6e6e73;margin-top:3px;}
+  .support-title{font-size:15px;font-weight:600;color:var(--fg);}
+  .support-desc{font-size:13px;color:var(--muted);margin-top:3px;}
   .support-btn{flex:0 0 auto;background:linear-gradient(135deg,#ffa64d,#ff6a00);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 2px 10px rgba(255,106,0,.28);}
   .support-btn:active{transform:translateY(1px);}
-  @media(max-width:520px){.support-box{gap:12px;padding:16px;}.support-btn{width:100%;text-align:center;}}
+  @media(hover:hover){
+    a.card:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px);}
+  }
+  @media(max-width:520px){
+    body{padding:28px 16px;}
+    header h1{font-size:25px;}
+    header{margin-bottom:26px;}
+    .support-box{gap:12px;padding:16px;}
+    .support-btn{width:100%;text-align:center;}
+  }
 </style>
 </head>
 <body>
@@ -118,7 +150,7 @@
     </a>
 
     <a class="card" href="https://apple-pc.github.io/audio-visualizer/" target="_blank" rel="noopener">
-      <div class="ico">
+      <div class="ico line">
         <svg viewBox="0 0 48 48">
           <path d="M5 24 C 9 12, 12 12, 16 24 S 22 36, 26 24 S 32 12, 36 24 S 41 36, 43 24"/>
           <circle cx="24" cy="24" r="2.5" fill="#1d1d1f" stroke="none"/>
@@ -154,8 +186,6 @@
       <span class="tag">网站</span>
     </a>
 
-  </div>
-
     <a class="card" href="https://apple-pc.github.io/psweb/" target="_blank" rel="noopener">
       <div class="ico">
         <svg viewBox="0 0 48 48">
@@ -169,11 +199,12 @@
       <div class="desc">PlayStation web，PS5 系统风格小游戏库，打开即玩。</div>
       <span class="tag">网站</span>
     </a>
+  </div>
 
   <div class="more">
     <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-grid">
       <span>更多</span>
-      <span class="chev">▾</span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg></span>
     </button>
     <div class="more-wrap" id="more-grid">
       <div class="grid">
@@ -201,19 +232,19 @@
           </div>
           <div class="name">Wos</div>
           <div class="desc">波兰球游戏。</div>
-    <span class="tag code">代码仓库</span>
-    </a>
+          <span class="tag code">代码仓库</span>
+        </a>
 
-    <a class="card" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
-      <div class="ico">
-        <svg viewBox="0 0 48 48">
-          <path d="M24 39 C 9 29, 8 16, 16 12 C 21 9.5, 24 14, 24 14 C 24 14, 27 9.5, 32 12 C 40 16, 39 29, 24 39 Z"/>
-        </svg>
-      </div>
-      <div class="name">love</div>
-      <div class="desc">送给爸爸妈妈的生日祝福页面。</div>
-      <span class="tag">网站</span>
-    </a>
+        <a class="card" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
+          <div class="ico line">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 39 C 9 29, 8 16, 16 12 C 21 9.5, 24 14, 24 14 C 24 14, 27 9.5, 32 12 C 40 16, 39 29, 24 39 Z"/>
+            </svg>
+          </div>
+          <div class="name">love</div>
+          <div class="desc">送给爸爸妈妈的生日祝福页面。</div>
+          <span class="tag">网站</span>
+        </a>
       </div>
     </div>
   </div>
@@ -229,7 +260,7 @@
     <a class="support-btn" href="https://afdian.com/a/apple-pc" target="_blank" rel="noopener">前往爱发电主页</a>
   </div>
 
-  <footer>源码 · <a href="https://github.com/apple-PC/home" target="_blank" rel="noopener">github.com/apple-PC/home</a></footer>
+  <footer>源码 · <a href="https://github.com/apple-PC/go" target="_blank" rel="noopener">github.com/apple-PC/go</a></footer>
 </div>
 
 <script>
