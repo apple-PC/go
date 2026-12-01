@@ -47,6 +47,10 @@
   .topbar .chip.on{color:var(--pink);font-weight:600;background:none;}
   .topbar .chip.on:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-2px;
     width:16px;height:3px;border-radius:2px;background:var(--pink);}
+  /* 「其他」是次级入口：比游戏/应用更淡，选中后同样高亮 */
+  .topbar .chip.dim{color:var(--fg3);font-size:13.5px;}
+  .topbar .chip.dim:hover{color:var(--fg2);}
+  .topbar .chip.dim.on{color:var(--pink);font-size:14.5px;}
   .search{position:relative;flex:0 1 300px;min-width:150px;}
   .search input{width:100%;height:38px;border-radius:19px;border:1px solid var(--line);background:var(--hover);
     color:var(--fg);padding:0 40px 0 36px;font-size:13.5px;font-family:inherit;outline:none;
@@ -105,6 +109,8 @@
 
   /* 其他：默认折叠，不在首页正面展示 */
   .more{margin-top:26px;}
+  .more.solo{margin-top:2px;}
+  .more.solo .more-t{display:none;}
   .more-t{display:flex;align-items:center;gap:10px;width:100%;padding:14px 0;border-top:1px solid var(--line);
     font-size:15px;font-weight:600;color:var(--fg2);transition:color .18s;}
   .more-t:hover{color:var(--pink);}
@@ -210,6 +216,7 @@
       <a class="chip on" data-cat="全部" href="#全部">首页</a>
       <a class="chip" data-cat="游戏" href="#游戏">游戏</a>
       <a class="chip" data-cat="应用" href="#应用">应用</a>
+      <a class="chip dim" data-cat="其他" href="#其他">其他</a>
     </nav>
 
     <div class="search">
@@ -269,7 +276,7 @@
   </section>
 
   <div class="sec">
-    <h2>推荐</h2>
+    <h2 id="secTitle">推荐</h2>
     <span class="count" id="count">8 个</span>
   </div>
 
@@ -394,7 +401,7 @@
 
   <div class="more" id="more">
     <button class="more-t" type="button" aria-expanded="false" aria-controls="moreWrap">
-      <span>其他</span><span class="n">2 个</span>
+      <span>其他</span><span class="n" id="moreN">2 个</span>
       <span class="chev"><svg viewBox="0 0 12 12" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg></span>
     </button>
     <div class="more-wrap" id="moreWrap">
@@ -455,24 +462,55 @@
 <script>
 (function(){
   var q = document.getElementById('q');
-  var cards = [].slice.call(document.querySelectorAll('#flow > .vcard'));
+  var mainCards = [].slice.call(document.querySelectorAll('#flow > .vcard'));
+  var otherCards = [].slice.call(document.querySelectorAll('#moreWrap .vcard'));
   var counts = document.getElementById('count');
+  var secTitle = document.getElementById('secTitle');
   var empty = document.getElementById('empty');
   var chips = [].slice.call(document.querySelectorAll('.topbar .chip'));
+  var more = document.getElementById('more');
+  var moreN = document.getElementById('moreN');
+  var moreT = more.querySelector('.more-t');
   var cat = '全部';
+  var userOpen = false;
+
+  function hit(c, kw){
+    return !kw || (c.dataset.key + ' ' + c.textContent).toLowerCase().indexOf(kw) > -1;
+  }
+
+  function setOpen(v){
+    more.classList.toggle('open', v);
+    moreT.setAttribute('aria-expanded', String(v));
+  }
 
   function apply(){
     var kw = (q.value || '').trim().toLowerCase();
-    var n = 0;
-    cards.forEach(function(c){
-      var okCat = cat === '全部' || c.dataset.cat === cat;
-      var okKw = !kw || (c.dataset.key + ' ' + c.textContent).toLowerCase().indexOf(kw) > -1;
-      var show = okCat && okKw;
+    var otherOnly = cat === '其他';
+    var nMain = 0, nOther = 0;
+
+    mainCards.forEach(function(c){
+      var show = !otherOnly && (cat === '全部' || c.dataset.cat === cat) && hit(c, kw);
       c.classList.toggle('hide', !show);
-      if (show) n++;
+      if (show) nMain++;
     });
-    counts.textContent = n + ' 个';
-    empty.classList.toggle('on', n === 0);
+
+    otherCards.forEach(function(c){
+      var show = hit(c, kw);
+      c.classList.toggle('hide', !show);
+      if (show) nOther++;
+    });
+
+    moreN.textContent = nOther + ' 个';
+    more.classList.toggle('solo', otherOnly);
+
+    /* 展开规则：切到「其他」恒展开；有关键词且命中其他区则自动展开；否则沿用用户手动状态 */
+    if (otherOnly) setOpen(true);
+    else if (kw) setOpen(nOther > 0);
+    else setOpen(userOpen);
+
+    counts.textContent = (otherOnly ? nOther : nMain) + ' 个';
+    secTitle.textContent = otherOnly ? '其他' : (cat === '全部' ? '推荐' : cat);
+    empty.classList.toggle('on', otherOnly ? nOther === 0 : (nMain === 0 && nOther === 0));
   }
 
   function setCat(v){
@@ -493,23 +531,24 @@
   q.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ q.value = ''; apply(); q.blur(); }
     if (e.key === 'Enter'){
-      var first = cards.filter(function(c){ return !c.classList.contains('hide'); })[0];
+      var pool = mainCards.concat(otherCards);
+      var first = pool.filter(function(c){ return !c.classList.contains('hide'); })[0];
       if (first){ first.querySelector('.vcover').click(); }
     }
   });
   document.getElementById('qgo').addEventListener('click', function(){
-    var first = cards.filter(function(c){ return !c.classList.contains('hide'); })[0];
+    var pool = mainCards.concat(otherCards);
+    var first = pool.filter(function(c){ return !c.classList.contains('hide'); })[0];
     if (first){ first.querySelector('.vcover').click(); }
   });
 
-  var h = decodeURIComponent(location.hash.slice(1));
-  if (['游戏','应用'].indexOf(h) > -1){ setCat(h); } else { apply(); }
-
-  var more = document.getElementById('more');
-  more.querySelector('.more-t').addEventListener('click', function(){
-    var open = more.classList.toggle('open');
-    this.setAttribute('aria-expanded', String(open));
+  moreT.addEventListener('click', function(){
+    userOpen = more.classList.toggle('open');
+    this.setAttribute('aria-expanded', String(userOpen));
   });
+
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (['游戏','应用','其他'].indexOf(h) > -1){ setCat(h); } else { apply(); }
 })();
 </script>
 
