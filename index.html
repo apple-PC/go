@@ -100,17 +100,23 @@
 
   /* ---------------- 分区标题 ---------------- */
   .sec{display:flex;align-items:center;gap:14px;margin:26px 0 14px;}
-  .sec h2{font-size:20px;font-weight:700;letter-spacing:-.3px;flex:0 0 auto;}
-  .sec .chips{display:flex;align-items:center;gap:4px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;}
-  .sec .chips::-webkit-scrollbar{display:none;}
-  .sec .chip{padding:5px 12px;border-radius:14px;font-size:13px;color:var(--fg2);white-space:nowrap;
-    transition:background .18s,color .18s;}
-  .sec .chip:hover{background:var(--hover);color:var(--fg);}
-  .sec .chip.on{background:rgba(251,114,153,.12);color:var(--pink);font-weight:600;}
+  .sec h2{font-size:20px;font-weight:700;letter-spacing:-.3px;flex:1 1 auto;}
   .sec .count{font-size:12.5px;color:var(--fg3);flex:0 0 auto;font-variant-numeric:tabular-nums;}
 
+  /* 其他：默认折叠，不在首页正面展示 */
+  .more{margin-top:26px;}
+  .more-t{display:flex;align-items:center;gap:10px;width:100%;padding:14px 0;border-top:1px solid var(--line);
+    font-size:15px;font-weight:600;color:var(--fg2);transition:color .18s;}
+  .more-t:hover{color:var(--pink);}
+  .more-t .n{font-size:12px;font-weight:500;color:var(--fg3);}
+  .more-t .chev{margin-left:auto;display:flex;transition:transform .3s ease;}
+  .more.open .more-t .chev{transform:rotate(180deg);}
+  .more-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease;}
+  .more.open .more-wrap{grid-template-rows:1fr;}
+  .more-wrap>.flow{overflow:hidden;min-height:0;}
+
   /* ---------------- 卡片流 ---------------- */
-  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px;}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;}
   .vcard{min-width:0;}
   .vcard.hide{display:none;}
   .vcover{display:block;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9;
@@ -203,9 +209,7 @@
     <nav class="nav" id="nav">
       <a class="chip on" data-cat="全部" href="#全部">首页</a>
       <a class="chip" data-cat="游戏" href="#游戏">游戏</a>
-      <a class="chip" data-cat="工具" href="#工具">工具</a>
       <a class="chip" data-cat="应用" href="#应用">应用</a>
-      <a class="chip" data-cat="其它" href="#其它">其它</a>
     </nav>
 
     <div class="search">
@@ -266,14 +270,7 @@
 
   <div class="sec">
     <h2>推荐</h2>
-    <div class="chips" id="chips">
-      <button class="chip on" data-cat="全部" type="button">全部</button>
-      <button class="chip" data-cat="游戏" type="button">游戏</button>
-      <button class="chip" data-cat="工具" type="button">工具</button>
-      <button class="chip" data-cat="应用" type="button">应用</button>
-      <button class="chip" data-cat="其它" type="button">其它</button>
-    </div>
-    <span class="count" id="count">11 个</span>
+    <span class="count" id="count">8 个</span>
   </div>
 
   <div class="flow" id="flow">
@@ -305,7 +302,7 @@
       <div class="vmeta"><span class="up">apple-PC</span><span>· macOS</span></div>
     </article>
 
-    <article class="vcard" data-cat="工具" data-key="csps csp-s 竞赛 复赛 noilinux 模拟器 评测">
+    <article class="vcard" data-cat="应用" data-key="csps csp-s 竞赛 复赛 noilinux 模拟器 评测">
       <a class="vcover" href="https://apple-pc.github.io/csps/" target="_blank" rel="noopener">
         <span class="vthumb" style="--a:#4658b8;--b:#0e1636">
           <svg class="vgraphic" viewBox="0 0 48 48">
@@ -313,7 +310,7 @@
             <path d="M12 24h8M12 29h14M12 34h6"/><path d="M32 22l-4 5 4 5M36 22l4 5-4 5"/>
           </svg>
         </span>
-        <span class="vname">csps</span><span class="vbadge">工具</span>
+        <span class="vname">csps</span><span class="vbadge">应用</span>
         <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
       </a>
       <div class="vcard-t">CSP-S 复赛模拟器，NOI Linux 风格，含 4 套模拟卷</div>
@@ -336,7 +333,7 @@
       <div class="vmeta"><span class="up">apple-PC</span><span>· 实验项目</span></div>
     </article>
 
-    <article class="vcard" data-cat="工具" data-key="audio-visualizer 音波 音频 可视化">
+    <article class="vcard" data-cat="应用" data-key="audio-visualizer 音波 音频 可视化">
       <a class="vcover" href="https://apple-pc.github.io/audio-visualizer/" target="_blank" rel="noopener">
         <span class="vthumb" style="--a:#0d8a7f;--b:#04211d">
           <svg class="vgraphic" viewBox="0 0 48 48">
@@ -344,7 +341,7 @@
             <circle cx="24" cy="24" r="2.6"/>
           </svg>
         </span>
-        <span class="vname">audio-visualizer</span><span class="vbadge">工具</span>
+        <span class="vname">audio-visualizer</span><span class="vbadge">应用</span>
         <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
       </a>
       <div class="vcard-t">音波 · 把声音变成画面</div>
@@ -363,7 +360,7 @@
       <div class="vmeta"><span class="up">apple-PC</span><span>· macOS</span></div>
     </article>
 
-    <article class="vcard" data-cat="工具" data-key="multi-timer 计时器 秒表 液态玻璃">
+    <article class="vcard" data-cat="应用" data-key="multi-timer 计时器 秒表 液态玻璃">
       <a class="vcover" href="https://apple-pc.github.io/multi-timer/" target="_blank" rel="noopener">
         <span class="vthumb" style="--a:#2a63bd;--b:#091a33">
           <svg class="vgraphic" viewBox="0 0 48 48">
@@ -371,14 +368,14 @@
             <path d="M16 9h16M24 5v4"/><circle cx="24" cy="4.5" r="2"/>
           </svg>
         </span>
-        <span class="vname">multi-timer</span><span class="vbadge">工具</span>
+        <span class="vname">multi-timer</span><span class="vbadge">应用</span>
         <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
       </a>
       <div class="vcard-t">多功能计时器：时间 / 秒表 / 计时器</div>
       <div class="vmeta"><span class="up">apple-PC</span><span>· 液态玻璃</span></div>
     </article>
 
-    <article class="vcard" data-cat="工具" data-key="huge_clock 大钟 时间 时钟">
+    <article class="vcard" data-cat="应用" data-key="huge_clock 大钟 时间 时钟">
       <a class="vcover" href="https://apple-pc.github.io/huge_clock/" target="_blank" rel="noopener">
         <span class="vthumb" style="--a:#b47a16;--b:#271802">
           <svg class="vgraphic" viewBox="0 0 48 48">
@@ -386,56 +383,53 @@
             <path d="M24 12V8"/><circle cx="24" cy="6" r="2"/>
           </svg>
         </span>
-        <span class="vname">huge_clock</span><span class="vbadge">工具</span>
+        <span class="vname">huge_clock</span><span class="vbadge">应用</span>
         <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
       </a>
       <div class="vcard-t">一个超大的钟，提醒你时间在流走</div>
       <div class="vmeta"><span class="up">apple-PC</span><span>· 极简</span></div>
     </article>
 
-    <article class="vcard" data-cat="工具" data-key="pause-helper 延迟 冲动 十五分钟 自我管理">
-      <a class="vcover" href="https://apple-pc.github.io/pause-helper/" target="_blank" rel="noopener">
-        <span class="vthumb" style="--a:#bf6534;--b:#281003">
-          <svg class="vgraphic" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="16"/><path d="M19 16v16M29 16v16"/>
-          </svg>
-        </span>
-        <span class="vname">pause-helper</span><span class="vbadge">工具</span>
-        <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
-      </a>
-      <div class="vcard-t">15 分钟延迟助手，帮你打断冲动</div>
-      <div class="vmeta"><span class="up">apple-PC</span><span>· 自我管理</span></div>
-    </article>
+  </div>
 
-    <article class="vcard" data-cat="游戏" data-key="wos 波兰球 游戏 源码 仓库 github">
-      <a class="vcover" href="https://github.com/apple-PC/Wos" target="_blank" rel="noopener">
-        <span class="vthumb" style="--a:#a6831f;--b:#241a02">
-          <svg class="vgraphic" viewBox="0 0 48 48">
-            <circle cx="24" cy="25" r="15"/><circle cx="18" cy="22" r="2"/><circle cx="30" cy="22" r="2"/>
-            <path d="M18 30q6 5 12 0"/>
-          </svg>
-        </span>
-        <span class="vname">Wos</span><span class="vbadge">代码仓库</span>
-        <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
-      </a>
-      <div class="vcard-t">波兰球游戏 · 源码仓库</div>
-      <div class="vmeta"><span class="up">apple-PC</span><span>· GitHub</span></div>
-    </article>
+  <div class="more" id="more">
+    <button class="more-t" type="button" aria-expanded="false" aria-controls="moreWrap">
+      <span>其他</span><span class="n">2 个</span>
+      <span class="chev"><svg viewBox="0 0 12 12" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 L6 8 L9.5 4.5"/></svg></span>
+    </button>
+    <div class="more-wrap" id="moreWrap">
+      <div class="flow">
 
-    <article class="vcard" data-cat="其它" data-key="love 爸爸妈妈 生日 祝福 页面">
-      <a class="vcover" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
-        <span class="vthumb" style="--a:#c34362;--b:#2a0711">
-          <svg class="vgraphic" viewBox="0 0 48 48">
-            <path d="M24 39C9 29 8 16 16 12c5-2.5 8 2 8 2s3-4.5 8-2c8 4 7 17-8 27z"/>
-          </svg>
-        </span>
-        <span class="vname">love</span><span class="vbadge">其它</span>
-        <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
-      </a>
-      <div class="vcard-t">送给爸爸妈妈的生日祝福页面</div>
-      <div class="vmeta"><span class="up">apple-PC</span><span>· 私藏</span></div>
-    </article>
+        <article class="vcard" data-cat="其他" data-key="pause-helper 延迟 冲动 十五分钟 自我管理">
+          <a class="vcover" href="https://apple-pc.github.io/pause-helper/" target="_blank" rel="noopener">
+            <span class="vthumb" style="--a:#bf6534;--b:#281003">
+              <svg class="vgraphic" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="16"/><path d="M19 16v16M29 16v16"/>
+              </svg>
+            </span>
+            <span class="vname">pause-helper</span><span class="vbadge">其他</span>
+            <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
+          </a>
+          <div class="vcard-t">15 分钟延迟助手，帮你打断冲动</div>
+          <div class="vmeta"><span class="up">apple-PC</span><span>· 自我管理</span></div>
+        </article>
 
+        <article class="vcard" data-cat="其他" data-key="love 爸爸妈妈 生日 祝福 页面">
+          <a class="vcover" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
+            <span class="vthumb" style="--a:#c34362;--b:#2a0711">
+              <svg class="vgraphic" viewBox="0 0 48 48">
+                <path d="M24 39C9 29 8 16 16 12c5-2.5 8 2 8 2s3-4.5 8-2c8 4 7 17-8 27z"/>
+              </svg>
+            </span>
+            <span class="vname">love</span><span class="vbadge">其他</span>
+            <span class="vplay"><svg viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></svg></span>
+          </a>
+          <div class="vcard-t">送给爸爸妈妈的生日祝福页面</div>
+          <div class="vmeta"><span class="up">apple-PC</span><span>· 私藏</span></div>
+        </article>
+
+      </div>
+    </div>
   </div>
 
   <div class="empty" id="empty">没有匹配的站点，换个关键词试试</div>
@@ -461,10 +455,10 @@
 <script>
 (function(){
   var q = document.getElementById('q');
-  var cards = [].slice.call(document.querySelectorAll('.vcard'));
+  var cards = [].slice.call(document.querySelectorAll('#flow > .vcard'));
   var counts = document.getElementById('count');
   var empty = document.getElementById('empty');
-  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var chips = [].slice.call(document.querySelectorAll('.topbar .chip'));
   var cat = '全部';
 
   function apply(){
@@ -509,7 +503,13 @@
   });
 
   var h = decodeURIComponent(location.hash.slice(1));
-  if (['游戏','工具','应用','其它'].indexOf(h) > -1){ setCat(h); } else { apply(); }
+  if (['游戏','应用'].indexOf(h) > -1){ setCat(h); } else { apply(); }
+
+  var more = document.getElementById('more');
+  more.querySelector('.more-t').addEventListener('click', function(){
+    var open = more.classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open));
+  });
 })();
 </script>
 
