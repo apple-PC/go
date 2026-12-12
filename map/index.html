@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站点地图 · apple-PC</title>
+<meta name="description" content="apple-PC 全部站点一站式链接导航：作品、工具、游戏与其他页面。">
+<meta name="theme-color" content="#16336b">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --navy:#17356d;--navy-d:#0f254f;--navy-l:#28539b;
+    --blue:#3f7cc4;--blue-d:#2f66a8;--ink:#17356d;
+    --gray:#6b7280;--gray2:#9aa1ab;--bg:#f4f6fa;--surface:#fff;--line:#e2e6ee;
+    --red:#ff2f24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  button,input{font:inherit;}
+  .site-header{background:linear-gradient(115deg,#122c5e 0%,#1b3f80 52%,#21509c 100%);border-bottom:3px solid #43c5c9;}
+  .header-in{max-width:1180px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .logo{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 4px 18px rgba(0,0,0,.2);}
+  .logo svg{width:30px;height:30px;fill:var(--navy);}
+  .brand-txt{color:#fff;font-size:29px;font-weight:800;letter-spacing:.5px;}
+  .brand-txt small{display:block;font-size:12px;font-weight:500;opacity:.75;letter-spacing:1px;margin-top:2px;}
+  .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:5px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:13px;font-weight:700;transition:.2s;}
+  .back:hover{background:rgba(255,255,255,.24);}
+  .subnav{background:rgba(9,28,64,.55);border-bottom:1px solid rgba(255,255,255,.08);}
+  .subnav-in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;}
+  .subnav a{padding:11px 17px;color:rgba(255,255,255,.72);font-size:13px;font-weight:700;white-space:nowrap;border-bottom:2px solid transparent;}
+  .subnav a:hover{color:#fff;background:rgba(255,255,255,.07);}
+  .main{max-width:1180px;margin:0 auto;padding:28px 24px 90px;}
+  .intro{margin-bottom:22px;}
+  .intro h1{font-size:24px;color:var(--navy);margin-bottom:6px;}
+  .intro p{color:var(--gray);font-size:13.5px;}
+  .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:26px;flex-wrap:wrap;}
+  .search{flex:1 1 320px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;box-shadow:0 2px 8px rgba(20,40,80,.04);}
+  .search svg{width:17px;height:17px;stroke:var(--gray2);fill:none;stroke-width:2;flex:0 0 auto;}
+  .search input{flex:1;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;min-width:0;}
+  .search input::placeholder{color:var(--gray2);}
+  .stat{font-size:12.5px;color:var(--gray);font-weight:700;white-space:nowrap;}
+  .sec{margin-bottom:34px;}
+  .sec.hide{display:none;}
+  .sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .sec-h h2{font-size:18px;color:var(--navy);white-space:nowrap;}
+  .sec-h .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .sec-h .n{font-size:11px;font-weight:800;color:var(--gray2);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:99px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+  .card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:17px 18px;
+    box-shadow:0 2px 10px rgba(20,40,80,.05);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(23,53,109,.14);border-color:#b9c9e2;}
+  .card .tag{position:absolute;right:14px;top:14px;font-size:10px;font-weight:800;color:var(--blue-d);background:#eaf2fc;
+    border-radius:3px;padding:2px 7px;letter-spacing:.5px;}
+  .card h3{font-size:16px;color:var(--navy);margin-bottom:6px;font-weight:800;padding-right:56px;}
+  .card p{font-size:12.5px;color:var(--gray);line-height:1.65;margin-bottom:12px;min-height:2.6em;}
+  .card .url{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;color:var(--gray2);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+  .card .url::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);flex:0 0 auto;}
+  .card.hide{display:none;}
+  .empty{display:none;text-align:center;padding:50px 20px;color:var(--gray2);font-size:14px;}
+  .empty.show{display:block;}
+  .footer{background:#fff;border-top:1px solid var(--line);padding:18px 24px;text-align:center;color:var(--gray2);font-size:12px;}
+  .footer a{color:var(--blue-d);}
+  @media(max-width:680px){
+    .header-in{padding:18px 16px;}
+    .logo{width:46px;height:46px;}.logo svg{width:25px;height:25px;}
+    .brand-txt{font-size:22px;}.brand-txt small{font-size:10px;}
+    .back{font-size:11px;padding:7px 10px;}
+    .main{padding:20px 16px 80px;}
+    .intro h1{font-size:20px;}
+    .grid{grid-template-columns:1fr;}
+  }
+</style>
+<style>
+.afd-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 16px;background:rgba(255,252,248,.97);border-top:1px solid #ffe2c4;box-shadow:0 -2px 14px rgba(255,122,0,.10);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:#8a5a1e;}
+.afd-bar .afd-text{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.afd-bar a.afd-link{color:#ff7a00;font-weight:600;text-decoration:none;}
+.afd-bar a.afd-go{margin-left:auto;flex:0 0 auto;background:linear-gradient(135deg,#ffa64d,#ff6a00);color:#fff;padding:7px 16px;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:0 2px 10px rgba(255,106,0,.30);}
+.afd-bar a.afd-go:active{transform:translateY(1px);}
+.afd-modal{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,0,.45);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.afd-modal.afd-show{display:flex;}
+.afd-card{position:relative;width:min(360px,92vw);background:#fff;border-radius:22px;padding:30px 24px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:afdPop .26s cubic-bezier(.2,.8,.3,1.2);}
+@keyframes afdPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.afd-card .afd-close{position:absolute;top:12px;right:15px;border:none;background:none;font-size:24px;line-height:1;color:#cfcfcf;cursor:pointer;padding:4px;}
+.afd-card .afd-emoji{font-size:42px;line-height:1;}
+.afd-card h3{margin:10px 0 8px;font-size:19px;color:#2b2b2b;}
+.afd-card p{margin:0 0 20px;font-size:14px;line-height:1.65;color:#6b6b6b;}
+.afd-card p a{color:#ff7a00;font-weight:600;text-decoration:none;}
+.afd-card a.afd-support{display:inline-block;background:linear-gradient(135deg,#ffa64d,#ff6a00);color:#fff;padding:12px 28px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(255,106,0,.35);}
+.afd-card a.afd-support:active{transform:translateY(1px);}
+@media(max-width:520px){.afd-bar{font-size:13px;gap:10px;}.afd-bar a.afd-go{padding:6px 12px;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-in">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h10V7zm0 5v2h7v-2z"/></svg></div>
+    <div class="brand-txt">站点地图<small>apple-PC · SITE MAP</small></div>
+    <a class="back" href="../">← 返回导航</a>
+  </div>
+</header>
+<div class="subnav"><div class="subnav-in">
+  <a href="#" data-to="sec-home">导航</a><a href="#" data-to="sec-app">应用</a><a href="#" data-to="sec-game">游戏</a><a href="#" data-to="sec-other">其他</a>
+</div></div>
+
+<main class="main">
+  <div class="intro">
+    <h1>站点地图</h1>
+    <p>apple-PC 的全部站点，一页看全。点开即达，不用再翻找。</p>
+  </div>
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="搜索站点名称、描述或网址…" autocomplete="off">
+    </div>
+    <span class="stat" id="stat">共 14 个站点</span>
+  </div>
+
+  <section class="sec" id="sec-home">
+    <div class="sec-h"><h2>导航入口</h2><span class="line"></span><span class="n">2</span></div>
+    <div class="grid">
+      <a class="card" href="https://apple-pc.github.io/home/" target="_blank" rel="noopener">
+        <span class="tag">导航</span><h3>home · 作品首页</h3>
+        <p>apple-PC 全部作品的官方导航首页，按类别浏览全部项目。</p>
+        <div class="url">apple-pc.github.io/home/</div></a>
+      <a class="card" href="https://apple-pc.github.io/go/" target="_blank" rel="noopener">
+        <span class="tag" style="background:#e8f6ea;color:#2f7a45">当前系列</span>
+        <h3>go · 快捷导航</h3>
+        <p>带搜索与分类筛选的私密快捷导航页，一站直达常用作品。</p>
+        <div class="url">apple-pc.github.io/go/</div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-app">
+    <div class="sec-h"><h2>应用与工具</h2><span class="line"></span><span class="n" id="n-app">7</span></div>
+    <div class="grid">
+      <a class="card" href="https://apple-pc.github.io/logic-web/" target="_blank" rel="noopener">
+        <span class="tag">音频</span><h3>logic-web · 多轨音频工作台</h3>
+        <p>多轨混音、波形裁剪、实时可视化 f(x) 谐波分析与 WAV 导出。</p>
+        <div class="url">apple-pc.github.io/logic-web/</div></a>
+      <a class="card" href="https://apple-pc.github.io/multi-timer/" target="_blank" rel="noopener">
+        <span class="tag">工具</span><h3>multi-timer · 多功能计时器</h3>
+        <p>时间 / 秒表 / 计时器 / 大时钟，15 款时间页风格与自动隐藏导航栏。</p>
+        <div class="url">apple-pc.github.io/multi-timer/</div></a>
+      <a class="card" href="https://apple-pc.github.io/macl/" target="_blank" rel="noopener">
+        <span class="tag">macOS</span><h3>Macl · Minecraft 启动器</h3>
+        <p>用 Swift 与 AppKit 从零编写的 macOS 原生 Minecraft 启动器。</p>
+        <div class="url">apple-pc.github.io/macl/</div></a>
+      <a class="card" href="https://apple-pc.github.io/ouom/" target="_blank" rel="noopener">
+        <span class="tag">macOS</span><h3>ouom · 浏览器</h3>
+        <p>为工作与学习而生的 macOS 原生浏览器，专注、轻快。</p>
+        <div class="url">apple-pc.github.io/ouom/</div></a>
+      <a class="card" href="https://apple-pc.github.io/csps/" target="_blank" rel="noopener">
+        <span class="tag">竞赛</span><h3>csps · 复赛模拟器</h3>
+        <p>CSP-S 复赛模拟器，NOI Linux 风格，含 4 套模拟卷与本地评测。</p>
+        <div class="url">apple-pc.github.io/csps/</div></a>
+      <a class="card" href="https://apple-pc.github.io/DrapOG/" target="_blank" rel="noopener">
+        <span class="tag">实验</span><h3>DrapOG · 浏览器操作系统</h3>
+        <p>DrapLang + DrapVM，在浏览器里从零造一个自举式操作系统。</p>
+        <div class="url">apple-pc.github.io/DrapOG/</div></a>
+      <a class="card" href="https://apple-pc.github.io/loco-simulator/" target="_blank" rel="noopener">
+        <span class="tag">3D</span><h3>loco-simulator · 机车模拟器</h3>
+        <p>Three.js 单文件实现的第一人称 3D 电力机车模拟器。</p>
+        <div class="url">apple-pc.github.io/loco-simulator/</div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-game">
+    <div class="sec-h"><h2>游戏</h2><span class="line"></span><span class="n" id="n-game">2</span></div>
+    <div class="grid">
+      <a class="card" href="https://apple-pc.github.io/psweb/" target="_blank" rel="noopener">
+        <span class="tag">游戏库</span><h3>psweb · PlayStation web</h3>
+        <p>PS5 系统风格游戏库，打开即玩，收录多款作品与奖杯信息。</p>
+        <div class="url">apple-pc.github.io/psweb/</div></a>
+      <a class="card" href="https://apple-pc.github.io/glorr/" target="_blank" rel="noopener">
+        <span class="tag">多人</span><h3>glorr · 花瓣对战</h3>
+        <p>开源社区共创的 Florr 式实时花瓣对战游戏，致敬经典玩法。</p>
+        <div class="url">apple-pc.github.io/glorr/</div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-other">
+    <div class="sec-h"><h2>其他</h2><span class="line"></span><span class="n" id="n-other">2</span></div>
+    <div class="grid">
+      <a class="card" href="https://apple-pc.github.io/pause-helper/" target="_blank" rel="noopener">
+        <span class="tag">效率</span><h3>pause-helper · 延迟助手</h3>
+        <p>15 分钟延迟助手，帮你打断冲动决定。</p>
+        <div class="url">apple-pc.github.io/pause-helper/</div></a>
+      <a class="card" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
+        <span class="tag">礼物</span><h3>love · 生日祝福</h3>
+        <p>送给爸爸妈妈的生日祝福页面。</p>
+        <div class="url">apple-pc.github.io/love/</div></a>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">没有匹配的站点，换个关键词试试</div>
+</main>
+
+<footer class="footer">由 <b>apple-pc</b> 制作 · 站点地图 · <a href="https://afdian.com/a/apple-pc">支持作者</a></footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card'));
+  var secs=[].slice.call(document.querySelectorAll('.sec')),empty=document.getElementById('empty');
+  function filter(){
+    var v=(q?q.value:'').trim().toLowerCase(),n=0;
+    cards.forEach(function(c){
+      var hay=(c.textContent+' '+c.getAttribute('href')).toLowerCase();
+      var ok=!v||hay.indexOf(v)>=0;
+      c.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    secs.forEach(function(s){
+      var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return !c.classList.contains('hide');});
+      s.classList.toggle('hide',!any);
+    });
+    empty.classList.toggle('show',n===0);
+    var st=document.getElementById('stat');if(st)st.textContent=n+' 个站点';
+  }
+  if(q){q.addEventListener('input',filter);q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=document.querySelector('.card:not(.hide)');if(f)location.href=f.href;}});}
+  document.querySelectorAll('.subnav a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=a.dataset.to;
+      if(!t)return;
+      e.preventDefault();
+      var el=document.getElementById(t);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
+<script defer src="https://apple-pc.github.io/macl/afd-float.js"></script>
+</body>
+</html>
