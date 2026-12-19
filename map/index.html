@@ -11,87 +11,170 @@
 (function(){try{var t=localStorage.getItem('go_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();
 </script>
 <style>
-:root{
-  --bg:#f5f5f2; --surface:#ffffff; --text:#171717; --muted:#858585;
-  --line:#e7e7e4; --accent:#292929; --soft:#eeeeeb; --radius:20px;
+:root {
+  --bg:#f5f5f2;
+  --surface:#ffffff;
+  --text:#171717;
+  --muted:#858585;
+  --line:#e7e7e4;
+  --accent:#292929;
+  --soft:#eeeeeb;
+  --radius:20px;
 }
-[data-theme="dark"]{
-  --bg:#151515; --surface:#202020; --text:#f5f5f5; --muted:#a1a1a1;
-  --line:#353535; --accent:#ededed; --soft:#292929;
+[data-theme="dark"] {
+  --bg:#151515;
+  --surface:#202020;
+  --text:#f5f5f5;
+  --muted:#a1a1a1;
+  --line:#353535;
+  --accent:#ededed;
+  --soft:#292929;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;
   transition:background .25s,color .25s;
 }
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(1120px,calc(100% - 48px));margin:auto}
-header{
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+button {cursor:pointer}
+.container {width:min(1120px,calc(100% - 48px));margin:auto}
+header {
   position:sticky;top:0;z-index:20;
   background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:23px;font-weight:700;letter-spacing:-1.2px}
-.logo span{font-weight:400;color:var(--muted)}
-.nav-right{display:flex;align-items:center;gap:22px}
-.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:var(--text)}
-.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);font-size:15px}
-
-.map-hero{padding:76px 0 34px}
-.eyebrow{color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase}
-.map-hero h1{font-size:clamp(38px,6vw,62px);letter-spacing:-2.5px;line-height:1.1;margin:16px 0 14px;font-weight:650}
-.map-hero p{max-width:540px;margin:0;font-size:14px;line-height:1.9;color:var(--muted)}
-
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:30px;padding:9px 16px;font-size:12px;transition:background .2s,color .2s}
-.tab:hover{color:var(--text)}
-.tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
-.search-wrap{display:flex;align-items:center;gap:12px}
-.search{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:11px 16px;color:var(--text);width:240px;outline:none;font-size:12px}
-.search:focus{border-color:var(--muted)}
-.stat{font-size:12px;color:var(--muted);white-space:nowrap}
-
-section.sec{padding:6px 0 42px;scroll-margin-top:84px}
-.sec-h{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
-.sec-h h2{font-size:25px;letter-spacing:-1px;margin:0;font-weight:650}
-.n{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{
-  display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:22px;min-height:168px;transition:transform .25s;
+.nav {
+  height:68px;display:flex;align-items:center;
+  justify-content:space-between;
 }
-.card:hover{transform:translateY(-4px)}
-.tag{font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:16px}
-.card h3{font-size:17px;letter-spacing:-.4px;margin:0 0 8px;font-weight:650}
-.card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 14px}
-.card .url{margin-top:auto;font-size:11px;color:var(--muted);opacity:.8;word-break:break-all}
-.card.hide,.sec.hide{display:none}
-.empty{display:none;text-align:center;padding:50px 0;color:var(--muted);font-size:13px}
-.empty.show{display:block}
-
-footer{padding:34px 0;color:var(--muted);font-size:11px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
-.footer-links{display:flex;gap:18px}
-
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .navlinks{display:none}
+.logo {font-size:23px;font-weight:700;letter-spacing:-1.2px}
+.logo span {font-weight:400;color:var(--muted)}
+.navlinks {display:flex;gap:30px;font-size:13px;color:var(--muted)}
+.navlinks a:hover {color:var(--text)}
+.nav-actions {display:flex;gap:10px;align-items:center}
+.icon-btn {
+  width:38px;height:38px;border:1px solid var(--line);
+  border-radius:50%;background:var(--surface);color:var(--text);
 }
-@media(max-width:520px){
-  .container{width:calc(100% - 32px)}
-  .grid{grid-template-columns:1fr}
-  .card{min-height:150px}
-  .search{width:100%}
-  .search-wrap{width:100%}
-  .footer-inner{flex-direction:column}
+.menu-btn {display:none}
+.hero {padding:112px 0 90px;text-align:center}
+.eyebrow {
+  color:var(--muted);font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.hero h1 {
+  font-size:clamp(48px,8vw,88px);
+  letter-spacing:-5px;line-height:1.08;
+  margin:28px 0 22px;font-weight:650;
+}
+.hero h1 span {color:var(--muted)}
+.hero p {
+  max-width:540px;margin:0 auto;
+  font-size:16px;line-height:1.9;color:var(--muted);
+}
+.actions {display:flex;justify-content:center;gap:12px;margin-top:32px}
+.btn {
+  border:1px solid var(--text);padding:12px 23px;
+  border-radius:30px;font-size:13px;
+  background:var(--text);color:var(--bg);
+  transition:transform .2s,opacity .2s;
+}
+.btn:hover {transform:translateY(-2px);opacity:.85}
+.btn.secondary {background:transparent;color:var(--text);border-color:var(--line)}
+.hero-meta {
+  margin:75px auto 0;padding-top:22px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:center;gap:45px;
+  color:var(--muted);font-size:11px;letter-spacing:1px;
+}
+section {padding:75px 0}
+.section-head {
+  display:flex;align-items:end;justify-content:space-between;
+  gap:20px;margin-bottom:32px;
+}
+.section-head h2 {
+  font-size:35px;letter-spacing:-1.5px;margin:8px 0 0;
+}
+.section-head p {font-size:13px;color:var(--muted);margin:0}
+.filters {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin-bottom:24px;
+}
+.tabs {display:flex;gap:8px;flex-wrap:wrap}
+.tab {
+  border:1px solid var(--line);background:transparent;
+  color:var(--muted);border-radius:30px;
+  padding:9px 16px;font-size:12px;
+}
+.tab.active {background:var(--text);color:var(--bg);border-color:var(--text)}
+.search {
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:30px;padding:11px 16px;color:var(--text);
+  width:230px;outline:none;font-size:12px;
+}
+.projects {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.project {
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;
+  min-height:220px;display:flex;flex-direction:column;
+  transition:transform .25s;
+}
+.project:hover {transform:translateY(-4px)}
+.project-top {display:flex;justify-content:space-between;align-items:center}
+.project-icon {
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;background:var(--soft);
+  font-size:19px;
+}
+.project-tag {font-size:10px;color:var(--muted)}
+.project h3 {font-size:19px;letter-spacing:-.5px;margin:24px 0 8px}
+.project p {font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.project-bottom {
+  margin-top:auto;padding-top:22px;
+  display:flex;justify-content:space-between;
+  align-items:center;font-size:12px;
+}
+.project-bottom a {font-weight:600}
+.arrow {font-size:18px}
+.empty {grid-column:1/-1;text-align:center;padding:55px;color:var(--muted)}
+footer {padding:35px 0;color:var(--muted);font-size:11px}
+.footer-inner {
+  display:flex;justify-content:space-between;gap:20px;
+  border-top:1px solid var(--line);padding-top:25px;
+}
+.footer-links {display:flex;gap:20px}
+@media(max-width:760px) {
+  .navlinks {display:none}
+  .menu-btn {display:block}
+  .navlinks.open {
+    display:flex;position:absolute;top:68px;left:0;right:0;
+    flex-direction:column;background:var(--bg);
+    padding:25px 24px;border-bottom:1px solid var(--line);
+  }
+  .hero {padding:85px 0 60px}
+  .hero h1 {letter-spacing:-3px}
+  .hero-meta {gap:16px;flex-wrap:wrap;margin-top:50px}
+  .projects {grid-template-columns:repeat(2,1fr)}
+  .section-head h2 {font-size:29px}
+}
+@media(max-width:480px) {
+  .container {width:calc(100% - 32px)}
+  .projects {grid-template-columns:1fr}
+  .project {min-height:200px}
+  .search {width:100%}
+  .filters {align-items:stretch}
+  .footer-inner {flex-direction:column}
+  .hero-meta {font-size:10px}
 }
 </style>
 <script src="https://apple-pc.github.io/macl/maint.js" defer></script>
@@ -100,173 +183,168 @@ footer{padding:34px 0;color:var(--muted);font-size:11px}
 <header>
   <div class="container nav">
     <a class="logo" href="../">apple<span>-PC</span></a>
-    <div class="nav-right">
-      <nav class="navlinks">
-        <a href="../">新版 go</a>
-        <a href="../classic/">classic 导航</a>
-      </nav>
+    <nav class="navlinks" id="navlinks">
+      <a href="../">新版 go</a>
+      <a href="../classic/">classic</a>
+      <a href="#sites">全部站点</a>
+    </nav>
+    <div class="nav-actions">
       <button class="icon-btn" id="theme" aria-label="切换主题">◐</button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="打开菜单">☰</button>
     </div>
   </div>
 </header>
 
-<main class="container">
-  <section class="map-hero">
-    <div class="eyebrow">Site Map</div>
-    <h1>站点地图</h1>
+<main>
+  <section class="hero container">
+    <div class="eyebrow">Index</div>
+    <h1>All sites,<br><span>one page away.</span></h1>
     <p>apple-PC 的全部站点，一页看全。点开即达，不用再翻找。</p>
-  </section>
-
-  <div class="toolbar">
-    <div class="tabs">
-      <a class="tab active" href="#sec-home">导航</a>
-      <a class="tab" href="#sec-app">应用</a>
-      <a class="tab" href="#sec-game">游戏</a>
-      <a class="tab" href="#sec-other">其他</a>
+    <div class="actions">
+      <a class="btn" href="#sites">浏览全部站点 ↗</a>
+      <a class="btn secondary" href="../">返回 go</a>
     </div>
-    <div class="search-wrap">
-      <input class="search" id="q" type="search" placeholder="搜索站点名称、描述或网址…" autocomplete="off">
-      <span class="stat" id="stat"></span>
-    </div>
-  </div>
-
-  <section class="sec" id="sec-home">
-    <div class="sec-h"><h2>导航入口</h2><span class="n">2</span></div>
-    <div class="grid">
-      <a class="card" href="https://apple-pc.github.io/home/" target="_blank" rel="noopener">
-        <span class="tag">官网</span><h3>home · 为 Mac 而生的软件</h3>
-        <p>apple-PC 官方门户，只展示 Macl 启动器与 ouom 浏览器两款原生 macOS 软件。</p>
-        <div class="url">apple-pc.github.io/home/</div></a>
-      <a class="card" href="https://apple-pc.github.io/go/" target="_blank" rel="noopener">
-        <span class="tag">当前入口</span><h3>go · 作品导航</h3>
-        <p>全新作品集风格的导航主页，一页浏览全部作品与实验。</p>
-        <div class="url">apple-pc.github.io/go/</div></a>
-      <a class="card" href="https://apple-pc.github.io/go/classic/" target="_blank" rel="noopener">
-        <span class="tag">经典版</span><h3>go classic · 旧版导航</h3>
-        <p>保留搜索、分类筛选与点阵滚动播报的旧版快捷导航。</p>
-        <div class="url">apple-pc.github.io/go/classic/</div></a>
+    <div class="hero-meta">
+      <span>NAVIGATION</span>
+      <span>APPS &amp; TOOLS</span>
+      <span>GAMES</span>
     </div>
   </section>
 
-  <section class="sec" id="sec-app">
-    <div class="sec-h"><h2>应用与工具</h2><span class="n" id="n-app">7</span></div>
-    <div class="grid">
-      <a class="card" href="https://apple-pc.github.io/logic-web/" target="_blank" rel="noopener">
-        <span class="tag">音频</span><h3>logic-web · 音频可视化</h3>
-        <p>实时频谱、波形与粒子渲染，谐波分解 f(x) 分析，支持麦克风与系统音频。</p>
-        <div class="url">apple-pc.github.io/logic-web/</div></a>
-      <a class="card" href="https://apple-pc.github.io/multi-timer/" target="_blank" rel="noopener">
-        <span class="tag">工具</span><h3>multi-timer · 多功能计时器</h3>
-        <p>时间 / 秒表 / 计时器 / 大时钟，15 款时间页风格与自动隐藏导航栏。</p>
-        <div class="url">apple-pc.github.io/multi-timer/</div></a>
-      <a class="card" href="https://apple-pc.github.io/macl/" target="_blank" rel="noopener">
-        <span class="tag">macOS</span><h3>Macl · Minecraft 启动器</h3>
-        <p>用 Swift 与 AppKit 从零编写的 macOS 原生 Minecraft 启动器。</p>
-        <div class="url">apple-pc.github.io/macl/</div></a>
-      <a class="card" href="https://apple-pc.github.io/ouom/" target="_blank" rel="noopener">
-        <span class="tag">macOS</span><h3>ouom · 浏览器</h3>
-        <p>为工作与学习而生的 macOS 原生浏览器，专注、轻快。</p>
-        <div class="url">apple-pc.github.io/ouom/</div></a>
-      <a class="card" href="https://apple-pc.github.io/csps/" target="_blank" rel="noopener">
-        <span class="tag">竞赛</span><h3>csps · 复赛模拟器</h3>
-        <p>CSP-S 复赛模拟器，NOI Linux 风格，含 4 套模拟卷与本地评测。</p>
-        <div class="url">apple-pc.github.io/csps/</div></a>
-      <a class="card" href="https://apple-pc.github.io/DrapOG/" target="_blank" rel="noopener">
-        <span class="tag">实验</span><h3>DrapOG · 浏览器操作系统</h3>
-        <p>DrapLang + DrapVM，在浏览器里从零造一个自举式操作系统。</p>
-        <div class="url">apple-pc.github.io/DrapOG/</div></a>
-      <a class="card" href="https://apple-pc.github.io/loco-simulator/" target="_blank" rel="noopener">
-        <span class="tag">3D</span><h3>loco-simulator · 机车模拟器</h3>
-        <p>Three.js 单文件实现的第一人称 3D 电力机车模拟器。</p>
-        <div class="url">apple-pc.github.io/loco-simulator/</div></a>
+  <section class="container" id="sites">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Site Map</div>
+        <h2>Explore all sites.</h2>
+      </div>
+      <p>全部站点 · 分类浏览</p>
     </div>
-  </section>
-
-  <section class="sec" id="sec-game">
-    <div class="sec-h"><h2>游戏</h2><span class="n" id="n-game">2</span></div>
-    <div class="grid">
-      <a class="card" href="https://apple-pc.github.io/psweb/" target="_blank" rel="noopener">
-        <span class="tag">游戏库</span><h3>psweb · PlayStation web</h3>
-        <p>PS5 系统风格游戏库，打开即玩，收录多款作品与奖杯信息。</p>
-        <div class="url">apple-pc.github.io/psweb/</div></a>
-      <a class="card" href="https://apple-pc.github.io/glorr/" target="_blank" rel="noopener">
-        <span class="tag">多人</span><h3>glorr · 花瓣对战</h3>
-        <p>开源社区共创的 Florr 式实时花瓣对战游戏，致敬经典玩法。</p>
-        <div class="url">apple-pc.github.io/glorr/</div></a>
+    <div class="filters">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">全部</button>
+        <button class="tab" data-filter="nav">导航</button>
+        <button class="tab" data-filter="app">应用</button>
+        <button class="tab" data-filter="game">游戏</button>
+        <button class="tab" data-filter="other">其他</button>
+      </div>
+      <input class="search" id="search" placeholder="⌕ 搜索站点..." aria-label="搜索站点">
     </div>
+    <div class="projects" id="site-list"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的站点。</div>
   </section>
-
-  <section class="sec" id="sec-other">
-    <div class="sec-h"><h2>其他</h2><span class="n" id="n-other">2</span></div>
-    <div class="grid">
-      <a class="card" href="https://apple-pc.github.io/pause-helper/" target="_blank" rel="noopener">
-        <span class="tag">效率</span><h3>pause-helper · 延迟助手</h3>
-        <p>15 分钟延迟助手，帮你打断冲动决定。</p>
-        <div class="url">apple-pc.github.io/pause-helper/</div></a>
-      <a class="card" href="https://apple-pc.github.io/love/" target="_blank" rel="noopener">
-        <span class="tag">礼物</span><h3>love · 生日祝福</h3>
-        <p>送给爸爸妈妈的生日祝福页面。</p>
-        <div class="url">apple-pc.github.io/love/</div></a>
-    </div>
-  </section>
-
-  <div class="empty" id="empty">没有匹配的站点，换个关键词试试</div>
 </main>
 
 <footer class="container">
   <div class="footer-inner">
-    <div>© <span id="year"></span> apple-PC · 站点地图</div>
+    <div>© <span id="year"></span> apple-PC. Independent Software Studio.</div>
     <div class="footer-links">
-      <a href="../">新版 go</a>
-      <a href="../classic/">classic 导航</a>
+      <a href="../">go</a>
+      <a href="../classic/">classic</a>
+      <a href="https://github.com/apple-PC" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
 
 <script>
-(function(){
-  var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('.card'));
-  var secs=[].slice.call(document.querySelectorAll('.sec')), empty=document.getElementById('empty');
-  var stat=document.getElementById('stat');
-  function updateStat(n){ if(stat) stat.textContent=n+' 个站点'; }
-  function filter(){
-    var v=(q.value||'').trim().toLowerCase(), n=0;
-    cards.forEach(function(c){
-      var hay=(c.textContent+' '+c.getAttribute('href')).toLowerCase();
-      var ok=!v||hay.indexOf(v)>=0;
-      c.classList.toggle('hide',!ok); if(ok) n++;
-    });
-    secs.forEach(function(s){
-      var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return !c.classList.contains('hide');});
-      s.classList.toggle('hide',!any);
-    });
-    empty.classList.toggle('show', n===0);
-    updateStat(n);
-  }
-  q.addEventListener('input',filter);
-  q.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){ var f=document.querySelector('.card:not(.hide)'); if(f) window.open(f.href,'_blank','noopener'); }
+const sites = [
+  {name:"home",cat:"nav",tag:"官网",icon:"⌂",
+   desc:"apple-PC 官方门户，只展示 Macl 启动器与 ouom 浏览器两款原生 macOS 软件。",
+   url:"https://apple-pc.github.io/home/"},
+  {name:"go",cat:"nav",tag:"当前入口",icon:"✦",
+   desc:"全新作品集风格的导航主页，一页浏览全部作品与实验。",
+   url:"https://apple-pc.github.io/go/"},
+  {name:"go classic",cat:"nav",tag:"经典版",icon:"◫",
+   desc:"保留搜索、分类筛选与点阵滚动播报的旧版快捷导航。",
+   url:"https://apple-pc.github.io/go/classic/"},
+  {name:"logic-web",cat:"app",tag:"音频",icon:"∿",
+   desc:"实时频谱、波形与粒子渲染，谐波分解 f(x) 分析，支持麦克风与系统音频。",
+   url:"https://apple-pc.github.io/logic-web/"},
+  {name:"multi-timer",cat:"app",tag:"工具",icon:"◷",
+   desc:"时间 / 秒表 / 计时器 / 大时钟，15 款时间页风格与自动隐藏导航栏。",
+   url:"https://apple-pc.github.io/multi-timer/"},
+  {name:"Macl",cat:"app",tag:"macOS",icon:"◻",
+   desc:"用 Swift 与 AppKit 从零编写的 macOS 原生 Minecraft 启动器。",
+   url:"https://apple-pc.github.io/macl/"},
+  {name:"ouom",cat:"app",tag:"macOS",icon:"◉",
+   desc:"为工作与学习而生的 macOS 原生浏览器，专注、轻快。",
+   url:"https://apple-pc.github.io/ouom/"},
+  {name:"csps",cat:"app",tag:"竞赛",icon:"⌘",
+   desc:"CSP-S 复赛模拟器，NOI Linux 风格，含 4 套模拟卷与本地评测。",
+   url:"https://apple-pc.github.io/csps/"},
+  {name:"DrapOG",cat:"app",tag:"实验",icon:"▦",
+   desc:"DrapLang + DrapVM，在浏览器里从零造一个自举式操作系统。",
+   url:"https://apple-pc.github.io/DrapOG/"},
+  {name:"loco-simulator",cat:"app",tag:"3D",icon:"⚙",
+   desc:"Three.js 单文件实现的第一人称 3D 电力机车模拟器。",
+   url:"https://apple-pc.github.io/loco-simulator/"},
+  {name:"psweb",cat:"game",tag:"游戏库",icon:"◈",
+   desc:"PS5 系统风格游戏库，打开即玩，收录多款作品与奖杯信息。",
+   url:"https://apple-pc.github.io/psweb/"},
+  {name:"glorr",cat:"game",tag:"多人",icon:"✿",
+   desc:"开源社区共创的 Florr 式实时花瓣对战游戏，致敬经典玩法。",
+   url:"https://apple-pc.github.io/glorr/"},
+  {name:"pause-helper",cat:"other",tag:"效率",icon:"Ⅱ",
+   desc:"15 分钟延迟助手，帮你打断冲动决定。",
+   url:"https://apple-pc.github.io/pause-helper/"},
+  {name:"love",cat:"other",tag:"礼物",icon:"♡",
+   desc:"送给爸爸妈妈的生日祝福页面。",
+   url:"https://apple-pc.github.io/love/"}
+];
+
+let currentFilter = "all";
+const list = document.getElementById("site-list");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const result = sites.filter(s => {
+    const matchCategory = currentFilter === "all" || s.cat === currentFilter;
+    const matchText = (s.name + " " + s.tag + " " + s.desc + " " + s.url).toLowerCase().includes(query);
+    return matchCategory && matchText;
   });
-  document.querySelectorAll('.tabs .tab').forEach(function(a){
-    a.addEventListener('click',function(){
-      document.querySelectorAll('.tabs .tab').forEach(function(x){x.classList.remove('active');});
-      a.classList.add('active');
-      var id=a.getAttribute('href');
-      if(id&&id.charAt(0)==='#'){
-        var el=document.querySelector(id);
-        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
-      }
-    });
+  list.innerHTML = result.length ? result.map(s => `
+    <article class="project">
+      <div class="project-top">
+        <div class="project-icon">${s.icon}</div>
+        <span class="project-tag">${s.tag}</span>
+      </div>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <div class="project-bottom">
+        <a href="${s.url}" target="_blank" rel="noopener">打开站点 <span class="arrow">↗</span></a>
+        <span class="project-tag">${s.cat.toUpperCase()}</span>
+      </div>
+    </article>`).join("")
+    : "";
+  empty.style.display = result.length ? "none" : "block";
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  currentFilter = btn.dataset.filter;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+  render();
+});
+search.addEventListener("input", render);
+
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const next = dark ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("go_theme", next); } catch (e) {}
+});
+document.getElementById("menu").addEventListener("click", () => {
+  document.getElementById("navlinks").classList.toggle("open");
+});
+document.querySelectorAll(".navlinks a").forEach(a => {
+  a.addEventListener("click", () => {
+    document.getElementById("navlinks").classList.remove("open");
   });
-  document.getElementById('theme').addEventListener('click',function(){
-    var dark=document.documentElement.dataset.theme==='dark';
-    var next=dark?'light':'dark';
-    document.documentElement.dataset.theme=next;
-    try{localStorage.setItem('go_theme',next);}catch(e){}
-  });
-  document.getElementById('year').textContent=new Date().getFullYear();
-  updateStat(cards.length);
-})();
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+render();
 </script>
 </body>
 </html>
