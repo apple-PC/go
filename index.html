@@ -256,6 +256,11 @@ footer {padding:35px 0;color:var(--muted);font-size:11px}
 .ct-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--text);border-bottom:1px solid var(--text);padding-bottom:1px;}
 @media(max-width:480px){ .classic-tip{right:12px;bottom:12px;width:212px;padding:14px;} }
 
+.classic-handle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;display:flex;align-items:center;justify-content:center;padding:14px 9px;border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px;writing-mode:vertical-rl;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.10);transition:color .2s,padding .2s;font-family:inherit;}
+.classic-handle:hover{color:var(--text);padding-right:13px;}
+.classic-handle.hide{display:none;}
+
+
 
 /* ── 搜索左侧的站点地图入口 ── */
 .search-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -426,6 +431,8 @@ footer {padding:35px 0;color:var(--muted);font-size:11px}
   <a class="ct-link" href="classic/" target="_blank" rel="noopener">进入 classic ↗</a>
 </aside>
 
+<button class="classic-handle hide" id="classicHandle" type="button" aria-label="打开 classic 入口" title="打开 classic 入口">classic</button>
+
 <script>
 (function(){
   var PASSWORD='Apple2022', KEY='applepc_debug';
@@ -491,10 +498,18 @@ footer {padding:35px 0;color:var(--muted);font-size:11px}
   }, true);
 
   var tip=document.getElementById('classicTip');
+  var handle=document.getElementById('classicHandle');
+  function showTip(show){
+    if(!tip) return;
+    tip.classList.toggle('hide', !show);
+    if(handle) handle.classList.toggle('hide', show);
+    try{ if(show) localStorage.removeItem('go_classic_tip'); else localStorage.setItem('go_classic_tip','1'); }catch(e){}
+  }
   if(tip){
-    try{ if(localStorage.getItem('go_classic_tip')==='1') tip.classList.add('hide'); }catch(e){}
+    try{ if(localStorage.getItem('go_classic_tip')==='1'){ tip.classList.add('hide'); if(handle) handle.classList.remove('hide'); } }catch(e){}
     var tc=document.getElementById('classicTipClose');
-    if(tc) tc.addEventListener('click',function(){ tip.classList.add('hide'); try{ localStorage.setItem('go_classic_tip','1'); }catch(e){} });
+    if(tc) tc.addEventListener('click',function(){ showTip(false); });
+    if(handle) handle.addEventListener('click',function(){ showTip(true); });
   }
 })();
 </script>
