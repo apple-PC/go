@@ -256,6 +256,13 @@ footer {padding:35px 0;color:var(--muted);font-size:11px}
 .ct-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--text);border-bottom:1px solid var(--text);padding-bottom:1px;}
 @media(max-width:480px){ .classic-tip{right:12px;bottom:12px;width:212px;padding:14px;} }
 
+
+/* ── 搜索左侧的站点地图入口 ── */
+.search-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:30px;padding:10px 15px;font-size:12px;white-space:nowrap;transition:color .2s,border-color .2s}
+.map-link:hover{color:var(--text);border-color:var(--muted)}
+.map-link svg{width:13px;height:13px;flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -340,7 +347,13 @@ footer {padding:35px 0;color:var(--muted);font-size:11px}
         <button class="tab" data-filter="tools">工具</button>
         <button class="tab" data-filter="experiment">实验</button>
       </div>
-      <input class="search" id="search" placeholder="⌕ 搜索项目..." aria-label="搜索项目">
+      <div class="search-group">
+        <a class="map-link" href="map/" title="站点地图 · 一站式网页链接导航">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
+          站点地图
+        </a>
+        <input class="search" id="search" placeholder="⌕ 搜索项目..." aria-label="搜索项目">
+      </div>
     </div>
     <div class="projects" id="project-list"></div>
   </section>
